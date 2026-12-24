@@ -1,3 +1,4 @@
+
 package com.selenium.pages;
 
 import org.openqa.selenium.By;
@@ -5,39 +6,55 @@ import org.openqa.selenium.WebDriver;
 
 public class LoginPage {
 
-    static WebDriver driver;
+    private WebDriver driver;
 
-    static private By txtUsername = By.id("user-name");
-    static private By txtPassword  = By.id("password");
-    static private By btnLogin = By.id("login-button");
-    static private By lblErrorMessage=By.xpath("lblErrorMessage");
-    static private By btnErrorClose=By.xpath("//*[@id=\"login_button_container\"]/div/form/div[3]/h3/button/svg");
+    // Locators
+    private By txtUsername = By.id("user-name");
+    private By txtPassword = By.id("password");
+    private By btnLogin = By.id("login-button");
 
+    private By lblErrorMessage =
+            By.cssSelector("[data-test='error']");
 
+    private By btnErrorClose =
+            By.cssSelector("[data-test='error-button']");
+
+    // Constructor
     public LoginPage(WebDriver driver) {
         this.driver = driver;
     }
-     public void enterUsername(String username){
+
+    // Enter username
+    public void enterUsername(String username) {
         driver.findElement(txtUsername).sendKeys(username);
     }
 
-     public void enterPassword(String password){
+    // Enter password
+    public void enterPassword(String password) {
         driver.findElement(txtPassword).sendKeys(password);
-   }
-     public void clickLoginButton(String login){
+    }
+
+    // Click login
+    public void clickLoginButton() {
         driver.findElement(btnLogin).click();
-   }
-     public boolean errorMessage(String error){
+    }
+
+    // Verify error message visibility
+    public boolean errorMessage() {
         try {
-            driver.findElement(lblErrorMessage);
-            return true;
-        }catch (Exception e) {
-            return  false;
+            return driver.findElement(lblErrorMessage).isDisplayed();
+        } catch (Exception e) {
+            return false;
         }
-   }
-     public void closeErrorMessage(String close_error){
+    }
+
+    // Get error message text
+    public String getErrorMessageText() {
+        return driver.findElement(lblErrorMessage).getText();
+    }
+
+    // Close error message
+    public void closeErrorMessage() {
         driver.findElement(btnErrorClose).click();
-   }
-
-
+    }
 }
